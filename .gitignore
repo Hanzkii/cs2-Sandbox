@@ -1,0 +1,25 @@
+# Compiled binaries & build artifacts
+*.exe
+*.obj
+*.dll
+*.pdb
+*.idb
+*.lib
+*.a
+*.exp
+*.so
+*.dylib
+*.bin
+*.dmp
+*.ilk
+*.log
+
+# IDE & OS artifacts
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+temp/
+tmp/
