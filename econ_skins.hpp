@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <string>
 
-#include "../game/client/inventory_schema.h"
+#include "game/client/inventory_schema.h"
 
 namespace cs2::sandbox {
 

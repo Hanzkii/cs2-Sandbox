@@ -15,7 +15,7 @@
 
 #include <d3d11.h>
 
-#include "../game/client/viewmatrix.h"
+#include "game/client/viewmatrix.h"
 #include "resources/vmdl_mesh_loader.hpp"
 #include "resources/vtex_decoder.hpp"
 #include "panorama_d2d.hpp"

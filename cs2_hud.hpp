@@ -8,8 +8,8 @@
 #include <string>
 #include <vector>
 
-#include "../game/client/viewmatrix.h"
-#include "../game/panorama/panorama_engine.h"
+#include "game/client/viewmatrix.h"
+#include "game/panorama/panorama_engine.h"
 #include "panorama_d2d.hpp"
 
 namespace cs2::sandbox {

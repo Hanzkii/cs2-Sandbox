@@ -11,8 +11,8 @@
 #include <string>
 #include <vector>
 
-#include "../game/client/viewmatrix.h"
-#include "../game/resourcesystem/kv3_parser.h"
+#include "game/client/viewmatrix.h"
+#include "game/resourcesystem/kv3_parser.h"
 #include "resources/kv3_v4_phys.hpp"
 
 namespace cs2::sandbox {

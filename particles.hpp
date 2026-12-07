@@ -8,8 +8,8 @@
 #include <cstring>
 #include <vector>
 
-#include "../game/client/viewmatrix.h"
-#include "../game/particles/particle_system.h"
+#include "game/client/viewmatrix.h"
+#include "game/particles/particle_system.h"
 
 namespace cs2::sandbox_fx {
 

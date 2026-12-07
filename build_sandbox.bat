@@ -4,6 +4,20 @@ echo =================================================================
 echo  Building CS2 Reconstructed Game ^& Sandbox (C++20 + DX11 + D2D)
 echo =================================================================
 
+if not defined CS2_REVERSE_DIR (
+    if exist "..\game\client\movement.cpp" (
+        set "CS2_REVERSE_DIR=.."
+    ) else if exist "..\cs2-reverse\game\client\movement.cpp" (
+        set "CS2_REVERSE_DIR=..\cs2-reverse"
+    ) else if exist "..\Ghidra-test\game\client\movement.cpp" (
+        set "CS2_REVERSE_DIR=..\Ghidra-test"
+    ) else (
+        echo [FAIL] Could not find cs2-reverse ^(missing game\^).
+        echo Clone https://github.com/Hanzkii/cs2-reverse alongside cs2-Sandbox or set CS2_REVERSE_DIR.
+        exit /b 1
+    )
+)
+
 where cl.exe >nul 2>&1
 if %ERRORLEVEL% neq 0 (
     if defined VCVARS64 (
@@ -17,7 +31,8 @@ if %ERRORLEVEL% neq 0 (
     )
 )
 
-cl.exe /nologo /std:c++20 /EHsc /W4 /WX /O2 /I.. main.cpp ..\game\panorama\panorama_engine.cpp ..\game\client\movement.cpp ..\game\client\viewmatrix.cpp ..\game\client\subtick_prediction.cpp ..\game\client\weapon_accuracy.cpp ..\game\client\damage_prediction.cpp ..\game\client\camera_services.cpp ..\game\client\weapon_services.cpp ..\game\client\bone_setup.cpp ..\game\client\inventory_schema.cpp ..\game\animationsystem\two_bone_ik.cpp ..\game\animationsystem\animgraph_blender.cpp ..\game\engine2\game_events.cpp ..\game\engine2\cvar_engine.cpp ..\game\server\bullet_penetration.cpp ..\game\server\hit_registration_damage.cpp ..\game\server\lagcompensation.cpp ..\game\resourcesystem\kv3_parser.cpp ..\game\particles\particle_system.cpp ..\game\particles\particle_operators.cpp ..\game\soundsystem\sound_ops.cpp ..\game\soundsystem\steamaudio_occlusion.cpp ..\game\vphysics2\rubikon_collision.cpp ..\game\scenesystem\shadow_atlas.cpp ..\game\scenesystem\scene_system.cpp ..\game\worldrenderer\worldrenderer.cpp ..\game\rendersystemdx11\rendersystemdx11.cpp ..\game\vfx_dx11\vfx_dx11.cpp ..\game\meshsystem\meshsystem.cpp ..\game\materialsystem2\material_system2.cpp /link user32.lib gdi32.lib winmm.lib d2d1.lib dwrite.lib d3d11.lib dxgi.lib d3dcompiler.lib /OUT:cs2_sandbox.exe
+set "G=%CS2_REVERSE_DIR%\game"
+cl.exe /nologo /std:c++20 /EHsc /W4 /WX /O2 /I. /I"%CS2_REVERSE_DIR%" main.cpp "%G%\panorama\panorama_engine.cpp" "%G%\client\movement.cpp" "%G%\client\viewmatrix.cpp" "%G%\client\subtick_prediction.cpp" "%G%\client\weapon_accuracy.cpp" "%G%\client\damage_prediction.cpp" "%G%\client\camera_services.cpp" "%G%\client\weapon_services.cpp" "%G%\client\bone_setup.cpp" "%G%\client\inventory_schema.cpp" "%G%\animationsystem\two_bone_ik.cpp" "%G%\animationsystem\animgraph_blender.cpp" "%G%\engine2\game_events.cpp" "%G%\engine2\cvar_engine.cpp" "%G%\server\bullet_penetration.cpp" "%G%\server\hit_registration_damage.cpp" "%G%\server\lagcompensation.cpp" "%G%\resourcesystem\kv3_parser.cpp" "%G%\particles\particle_system.cpp" "%G%\particles\particle_operators.cpp" "%G%\soundsystem\sound_ops.cpp" "%G%\soundsystem\steamaudio_occlusion.cpp" "%G%\vphysics2\rubikon_collision.cpp" "%G%\scenesystem\shadow_atlas.cpp" "%G%\scenesystem\scene_system.cpp" "%G%\worldrenderer\worldrenderer.cpp" "%G%\rendersystemdx11\rendersystemdx11.cpp" "%G%\vfx_dx11\vfx_dx11.cpp" "%G%\meshsystem\meshsystem.cpp" "%G%\materialsystem2\material_system2.cpp" /link user32.lib gdi32.lib winmm.lib d2d1.lib dwrite.lib d3d11.lib dxgi.lib d3dcompiler.lib /OUT:cs2_sandbox.exe
 if %ERRORLEVEL% equ 0 (
     del *.obj >nul 2>&1
     echo [OK] Built cs2_sandbox.exe

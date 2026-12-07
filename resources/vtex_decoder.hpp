@@ -11,7 +11,7 @@
 #include <span>
 #include <vector>
 
-#include "../../game/resourcesystem/kv3_parser.h"
+#include "game/resourcesystem/kv3_parser.h"
 #include "zstd_decoder.hpp"
 
 namespace cs2::resourcesystem {

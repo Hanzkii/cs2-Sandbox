@@ -11,7 +11,7 @@
 #include <string>
 #include <vector>
 
-#include "../../game/client/viewmatrix.h"
+#include "game/client/viewmatrix.h"
 #include "zstd_decoder.hpp"
 
 namespace cs2::resourcesystem {

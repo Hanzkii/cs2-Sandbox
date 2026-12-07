@@ -18,7 +18,7 @@
 #include <cstring>
 #include <vector>
 
-#include "../game/soundsystem/sound_ops.h"
+#include "game/soundsystem/sound_ops.h"
 
 #pragma comment(lib, "winmm.lib")
 

@@ -13,8 +13,8 @@
 #include <string>
 #include <vector>
 
-#include "../../game/resourcesystem/kv3_parser.h"
-#include "../../game/meshsystem/meshopt_decoder.hpp"
+#include "game/resourcesystem/kv3_parser.h"
+#include "game/meshsystem/meshopt_decoder.hpp"
 #include "zstd_decoder.hpp"
 
 namespace cs2::resourcesystem {

@@ -7,14 +7,14 @@ Thin Win32 / DirectX 11 / Direct2D host testbed for verifying clean-room Counter
 
 ## Setup & Build
 
-1. Clone the main reverse-engineering repository (`cs2-reverse`) and clone `cs2-Sandbox` into its `sandbox/` directory:
+1. Clone both repositories side-by-side (or set `CS2_REVERSE_DIR` to your `cs2-reverse` checkout):
    ```bat
    git clone https://github.com/Hanzkii/cs2-reverse.git
-   git clone https://github.com/Hanzkii/cs2-Sandbox.git cs2-reverse/sandbox
+   git clone https://github.com/Hanzkii/cs2-Sandbox.git
    ```
 2. Build with MSVC x64 (`/std:c++20 /W4 /WX /O2`, Visual Studio 2022+ Build Tools):
    ```bat
-   cd cs2-reverse\sandbox
+   cd cs2-Sandbox
    build_sandbox.bat
    ```
 3. Run the headless verification suite or launch the interactive sandbox:
