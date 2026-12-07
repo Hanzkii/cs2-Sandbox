@@ -3916,6 +3916,8 @@ int main(int argc, char** argv) {
                     activeVm.Draw(ctx, true);
                 }
                 tcbData.tintColor[0] = tcbData.tintColor[1] = tcbData.tintColor[2] = tcbData.tintColor[3] = 1.0f;
+                constexpr bool kEnableFirstPersonArms = false; // Temporarily disabled until native .vnmclip_c hand animation playback is wired
+                if constexpr (kEnableFirstPersonArms) {
                 if (!player.scoped && vmArms.valid && vmArms.vb && vmArms.ib && vmArmSolver.IsValid()) {
                     BonePaletteCB armBones = identityBones;
                     using cs2::animationsystem::Quaternion;
@@ -3964,6 +3966,7 @@ int main(int argc, char** argv) {
                     ctx->IASetIndexBuffer(vmArms.ib, DXGI_FORMAT_R32_UINT, 0);
                     vmArms.Draw(ctx, true);
                     ctx->UpdateSubresource(boneCb, 0, nullptr, &identityBones, 0, 0);
+                }
                 }
             }
 
