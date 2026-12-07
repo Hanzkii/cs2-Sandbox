@@ -3924,19 +3924,21 @@ int main(int argc, char** argv) {
                     // Weapon-specific grip/forend targets relative to weapon_offset (+X=barrel, +Y=left, +Z=up)
                     const bool isPistol = (player.activeSlot == 3);
                     const bool isAwp    = (player.activeSlot == 2);
-                    cs2::shared::Vector3D leftPos  = isPistol ? cs2::shared::Vector3D{wepOff.x - 4.2f, wepOff.y + 0.8f, wepOff.z - 4.2f}
-                                                   : (isAwp   ? cs2::shared::Vector3D{wepOff.x + 6.5f, wepOff.y + 1.2f, wepOff.z - 2.2f}
-                                                              : cs2::shared::Vector3D{wepOff.x + 7.5f, wepOff.y + 1.3f, wepOff.z - 2.0f});
-                    cs2::shared::Vector3D rightPos = isPistol ? cs2::shared::Vector3D{wepOff.x - 4.4f, wepOff.y - 0.5f, wepOff.z - 3.6f}
-                                                              : cs2::shared::Vector3D{wepOff.x - 4.8f, wepOff.y - 0.7f, wepOff.z - 3.6f};
+                    cs2::shared::Vector3D leftPos  = isPistol ? cs2::shared::Vector3D{wepOff.x - 3.6f, wepOff.y + 0.6f, wepOff.z - 4.0f}
+                                                   : (isAwp   ? cs2::shared::Vector3D{wepOff.x + 8.5f, wepOff.y + 1.1f, wepOff.z - 2.3f}
+                                                              : cs2::shared::Vector3D{wepOff.x + 9.0f, wepOff.y + 1.1f, wepOff.z - 2.2f});
+                    cs2::shared::Vector3D rightPos = isPistol ? cs2::shared::Vector3D{wepOff.x - 3.8f, wepOff.y - 0.6f, wepOff.z - 3.6f}
+                                                              : cs2::shared::Vector3D{wepOff.x - 3.4f, wepOff.y - 0.8f, wepOff.z - 3.2f};
                     if (player.inspectTimer > 0.0f) {
                         const float r = std::sin(std::clamp(player.inspectTimer / 2.2f, 0.0f, 1.0f) * 3.14159265f);
                         leftPos.z += 1.0f * r;
                         leftPos.y += 0.8f * r;
                     }
 
-                    HandTarget lh{leftPos,  0.0f, 0.0f, 0.0f, 1.0f, isPistol ? 0.60f : 0.48f, true,  1.05f};
-                    HandTarget rh{rightPos, 0.0f, 0.0f, 0.0f, 1.0f, 0.62f,                     true, -0.35f};
+                    HandTarget lh{leftPos,  0.0f, 0.0f, 0.0f, 1.0f, isPistol ? 0.65f : 0.58f, false, 0.0f,
+                                  true, {0.55f, -0.82f, 0.15f}, {0.65f, 0.20f, 0.73f}};
+                    HandTarget rh{rightPos, 0.0f, 0.0f, 0.0f, 1.0f, 0.68f,                      false, 0.0f,
+                                  true, {0.62f,  0.76f, -0.18f}, {0.50f, -0.35f, 0.79f}};
 
                     const cs2::shared::Vector3D shoulderL{wepOff.x - 10.0f, wepOff.y + 8.5f, wepOff.z - 9.0f};
                     const cs2::shared::Vector3D shoulderR{wepOff.x - 10.0f, wepOff.y - 8.5f, wepOff.z - 9.0f};
