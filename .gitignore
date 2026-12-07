@@ -23,3 +23,6 @@ Thumbs.db
 # Temporary files
 temp/
 tmp/
+
+# Local UI reference images (never commit to Git)
+images/
